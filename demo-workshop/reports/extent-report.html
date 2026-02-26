@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DemoWebShop – Automation Test Report</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; background: #f0f2f5; color: #333; font-size: 14px; }
+    a { color: inherit; text-decoration: none; }
+    .topbar { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+              color: #fff; padding: 18px 30px; display: flex; align-items: center; justify-content: space-between; }
+    .topbar h1 { font-size: 20px; font-weight: 600; letter-spacing: .5px; }
+    .topbar .meta { font-size: 12px; opacity: .75; text-align: right; line-height: 1.6; }
+    .summary { display: flex; gap: 16px; padding: 20px 30px; flex-wrap: wrap; }
+    .card { flex: 1 1 160px; background: #fff; border-radius: 10px; padding: 18px 22px;
+            box-shadow: 0 2px 8px rgba(0,0,0,.08); display: flex; flex-direction: column; align-items: flex-start; }
+    .card .label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .8px; opacity: .55; margin-bottom: 8px; }
+    .card .value { font-size: 32px; font-weight: 700; line-height: 1; }
+    .card.total  .value { color: #555; }
+    .card.passed .value { color: #27ae60; }
+    .card.failed .value { color: #e74c3c; }
+    .card.skipped .value { color: #f39c12; }
+    .card.rate   .value { color: #2980b9; }
+    .progress-wrap { margin: 0 30px 24px; }
+    .progress-bar { height: 8px; background: #e0e0e0; border-radius: 4px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 4px;
+      background: linear-gradient(90deg, #27ae60 100%, #e74c3c 100%); }
+    .progress-label { font-size: 12px; color: #777; margin-top: 5px; text-align: right; }
+    .table-wrap { margin: 0 30px 30px; background: #fff; border-radius: 10px; overflow: hidden;
+                  box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+    table { width: 100%; border-collapse: collapse; }
+    thead { background: #1a1a2e; color: #fff; }
+    thead th { padding: 12px 16px; text-align: left; font-size: 12px; font-weight: 600;
+               text-transform: uppercase; letter-spacing: .6px; }
+    tbody tr { border-bottom: 1px solid #f0f2f5; transition: background .15s; }
+    tbody tr:hover { background: #fafbfc; }
+    td { padding: 10px 16px; vertical-align: top; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px;
+             font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+    .badge-passed  { background: #e8f8f0; color: #27ae60; }
+    .badge-failed  { background: #fdecea; color: #e74c3c; }
+    .badge-skipped { background: #fef9e7; color: #f39c12; }
+    .badge-timedOut{ background: #f3e5f5; color: #8e44ad; }
+    .expand-btn { cursor: pointer; background: none; border: none; font-size: 12px;
+                  color: #2980b9; padding: 2px 0; }
+    .detail-row td { padding: 0; }
+    .detail-panel { background: #f8f9fa; padding: 14px 20px; border-left: 3px solid #2980b9;
+                    font-size: 12px; display: none; }
+    .detail-panel.open { display: block; }
+    .step { padding: 3px 0; display: flex; align-items: center; gap: 6px; }
+    .step .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .dot-pass { background: #27ae60; } .dot-fail { background: #e74c3c; }
+    .error-box { margin-top: 8px; background: #fff0f0; border: 1px solid #f5c6cb;
+                 border-radius: 4px; padding: 8px 12px; color: #c0392b; font-family: monospace;
+                 white-space: pre-wrap; word-break: break-all; max-height: 180px; overflow-y: auto; }
+    .screenshot-thumb { margin-top: 8px; }
+    .screenshot-thumb img { max-width: 320px; border: 1px solid #ddd; border-radius: 4px;
+                             cursor: pointer; transition: transform .2s; }
+    .screenshot-thumb img:hover { transform: scale(1.03); }
+    footer { text-align: center; padding: 16px; font-size: 11px; color: #aaa; }
+  </style>
+</head>
+<body>
+<div class="topbar">
+  <h1>DemoWebShop – Automation Test Report</h1>
+  <div class="meta">
+    <div>Run date: 2/26/2026, 11:40:32 PM</div>
+    <div>Duration: 42.5s</div>
+  </div>
+</div>
+<div class="summary">
+  <div class="card total" ><span class="label">Total</span>  <span class="value">2</span></div>
+  <div class="card passed"><span class="label">Passed</span> <span class="value">2</span></div>
+  <div class="card failed"><span class="label">Failed</span> <span class="value">0</span></div>
+  <div class="card skipped"><span class="label">Skipped</span><span class="value">0</span></div>
+  <div class="card rate"  ><span class="label">Pass %</span> <span class="value">100%</span></div>
+</div>
+<div class="progress-wrap">
+  <div class="progress-bar"><div class="progress-fill"></div></div>
+  <div class="progress-label">2 of 2 tests passed</div>
+</div>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>#</th><th>Test Name</th><th>Suite</th><th>Status</th><th>Duration</th><th>Detail</th></tr>
+    </thead>
+    <tbody>
+    <tr onclick="toggleDetail(0)" style="cursor:pointer">
+      <td style="color:#aaa;font-size:12px">1</td>
+      <td><strong>Full E2E [NY Address – Computer]: Login → Search → Cart → Checkout → Order → Logout</strong></td>
+      <td style="color:#777;font-size:12px">DemoWebShop – Full E2E Shopping Flow</td>
+      <td><span class="badge badge-passed">Passed</span></td>
+      <td style="color:#777;font-size:12px">19.94s</td>
+      <td><button class="expand-btn">&#9660; Details</button></td>
+    </tr>
+    <tr class="detail-row">
+      <td colspan="6">
+        <div class="detail-panel" id="detail-0">
+          <p style="font-size:11px;color:#aaa;margin-bottom:8px">C:/Users/eurekha.murugan/New int/playwright-demo-workshop/demo-workshop/demo-workshop/tests/e2e/shoppingFlow.spec.js</p>
+          <div class="step"><span class="dot dot-pass"></span><span>Before Hooks</span><span style="color:#aaa;margin-left:auto">2.48s</span></div><div class="step"><span class="dot dot-pass"></span><span>Step 1: Attempt login with invalid credentials</span><span style="color:#aaa;margin-left:auto">3.48s</span></div><div class="step"><span class="dot dot-pass"></span><span>Step 2: Login with valid credentials</span><span style="color:#aaa;margin-left:auto">1.88s</span></div><div class="step"><span class="dot dot-pass"></span><span>Step 3: Search for &quot;Computer&quot;</span><span style="color:#aaa;margin-left:auto">2.88s</span></div><div class="step"><span class="dot dot-pass"></span><span>Step 4: Add product to cart &amp; verify cart badge</span><span style="color:#aaa;margin-left:auto">0.51s</span></div><div class="step"><span class="dot dot-pass"></span><span>Step 5: Verify cart contents</span><span style="color:#aaa;margin-left:auto">0.94s</span></div><div class="step"><span class="dot dot-pass"></span><span>Step 6: Proceed to Checkout</span><span style="color:#aaa;margin-left:auto">1.69s</span></div><div class="step"><span class="dot dot-pass"></span><span>Step 7: Fill new billing address + Continue</span><span style="color:#aaa;margin-left:auto">1.81s</span></div><div class="step"><span class="dot dot-pass"></span><span>Step 7b: Confirm shipping address (if present)</span><span style="color:#aaa;margin-left:auto">0.51s</span></div><div class="step"><span class="dot dot-pass"></span><span>Step 8: Select shipping method</span><span style="color:#aaa;margin-left:auto">0.15s</span></div><div class="step"><span class="dot dot-pass"></span><span>Step 9: Select payment method (COD) + Continue</span><span style="color:#aaa;margin-left:auto">0.83s</span></div><div class="step"><span class="dot dot-pass"></span><span>Step 10: Confirm payment info + Continue</span><span style="color:#aaa;margin-left:auto">0.45s</span></div><div class="step"><span class="dot dot-pass"></span><span>Step 11: Confirm the order</span><span style="color:#aaa;margin-left:auto">0.11s</span></div><div class="step"><span class="dot dot-pass"></span><span>Step 12: Verify order success message</span><span style="color:#aaa;margin-left:auto">1.45s</span></div><div class="step"><span class="dot dot-pass"></span><span>Step 13: Logout</span><span style="color:#aaa;margin-left:auto">0.98s</span></div><div class="step"><span class="dot dot-pass"></span><span>After Hooks</span><span style="color:#aaa;margin-left:auto">1.50s</span></div>
+        </div>
+      </td>
+    </tr>
+
+    <tr onclick="toggleDetail(1)" style="cursor:pointer">
+      <td style="color:#aaa;font-size:12px">2</td>
+      <td><strong>Full E2E [TX Address – Computer]: Login → Search → Cart → Checkout → Order → Logout</strong></td>
+      <td style="color:#777;font-size:12px">DemoWebShop – Full E2E Shopping Flow</td>
+      <td><span class="badge badge-passed">Passed</span></td>
+      <td style="color:#777;font-size:12px">18.10s</td>
+      <td><button class="expand-btn">&#9660; Details</button></td>
+    </tr>
+    <tr class="detail-row">
+      <td colspan="6">
+        <div class="detail-panel" id="detail-1">
+          <p style="font-size:11px;color:#aaa;margin-bottom:8px">C:/Users/eurekha.murugan/New int/playwright-demo-workshop/demo-workshop/demo-workshop/tests/e2e/shoppingFlow.spec.js</p>
+          <div class="step"><span class="dot dot-pass"></span><span>Before Hooks</span><span style="color:#aaa;margin-left:auto">0.49s</span></div><div class="step"><span class="dot dot-pass"></span><span>Step 1: Attempt login with invalid credentials</span><span style="color:#aaa;margin-left:auto">3.08s</span></div><div class="step"><span class="dot dot-pass"></span><span>Step 2: Login with valid credentials</span><span style="color:#aaa;margin-left:auto">1.74s</span></div><div class="step"><span class="dot dot-pass"></span><span>Step 3: Search for &quot;Computer&quot;</span><span style="color:#aaa;margin-left:auto">2.50s</span></div><div class="step"><span class="dot dot-pass"></span><span>Step 4: Add product to cart &amp; verify cart badge</span><span style="color:#aaa;margin-left:auto">0.65s</span></div><div class="step"><span class="dot dot-pass"></span><span>Step 5: Verify cart contents</span><span style="color:#aaa;margin-left:auto">0.72s</span></div><div class="step"><span class="dot dot-pass"></span><span>Step 6: Proceed to Checkout</span><span style="color:#aaa;margin-left:auto">1.65s</span></div><div class="step"><span class="dot dot-pass"></span><span>Step 7: Fill new billing address + Continue</span><span style="color:#aaa;margin-left:auto">1.74s</span></div><div class="step"><span class="dot dot-pass"></span><span>Step 7b: Confirm shipping address (if present)</span><span style="color:#aaa;margin-left:auto">0.50s</span></div><div class="step"><span class="dot dot-pass"></span><span>Step 8: Select shipping method</span><span style="color:#aaa;margin-left:auto">0.15s</span></div><div class="step"><span class="dot dot-pass"></span><span>Step 9: Select payment method (COD) + Continue</span><span style="color:#aaa;margin-left:auto">0.76s</span></div><div class="step"><span class="dot dot-pass"></span><span>Step 10: Confirm payment info + Continue</span><span style="color:#aaa;margin-left:auto">0.41s</span></div><div class="step"><span class="dot dot-pass"></span><span>Step 11: Confirm the order</span><span style="color:#aaa;margin-left:auto">0.17s</span></div><div class="step"><span class="dot dot-pass"></span><span>Step 12: Verify order success message</span><span style="color:#aaa;margin-left:auto">1.34s</span></div><div class="step"><span class="dot dot-pass"></span><span>Step 13: Logout</span><span style="color:#aaa;margin-left:auto">1.18s</span></div><div class="step"><span class="dot dot-pass"></span><span>After Hooks</span><span style="color:#aaa;margin-left:auto">1.01s</span></div>
+        </div>
+      </td>
+    </tr></tbody>
+  </table>
+</div>
+<footer>Generated by ExtentReporter &bull; Playwright Automation Suite</footer>
+<script>
+  function toggleDetail(id) {
+    document.getElementById('detail-' + id).classList.toggle('open');
+  }
+</script>
+</body>
+</html>
